@@ -1,0 +1,79 @@
+<div class="app-page">
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <span class="logo-icon">✈</span>
+                <span class="brand-name">Trip Buddy</span>
+            </div>
+            <div class="header-actions">
+                <span class="welcome-text">Hello <strong><%= session.first_name %>!</strong></span>
+                <a href="/dashboard" class="btn btn-ghost btn-sm">Dashboard</a>
+                <a href="/logout" class="btn btn-ghost btn-sm">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="container container--narrow">
+
+            <!-- Flash Messages -->
+            <% if(error_messages && error_messages.length > 0){ %>
+                <div class="flash flash-error">
+                    <% error_messages.forEach(msg => { %><p><%= msg %></p><% }) %>
+                </div>
+            <% } %>
+
+            <div class="trip-detail-card">
+                <div class="trip-detail-hero">
+                    <div class="trip-destination-badge">✈</div>
+                    <h1 class="trip-detail-title"><%= trip.destination %></h1>
+                    <p class="trip-creator-line">A trip by <strong><%= trip.first_name %> <%= trip.last_name %></strong></p>
+                </div>
+
+                <div class="trip-detail-body">
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <span class="detail-label">Start Date</span>
+                            <span class="detail-value"><%= new Date(trip.start_date).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">End Date</span>
+                            <span class="detail-value"><%= new Date(trip.end_date).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Created On</span>
+                            <span class="detail-value"><%= new Date(trip.created_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Last Updated</span>
+                            <span class="detail-value"><%= new Date(trip.updated_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'}) %></span>
+                        </div>
+                        <div class="detail-item detail-item--full">
+                            <span class="detail-label">Plan</span>
+                            <span class="detail-value"><%= trip.plan %></span>
+                        </div>
+                    </div>
+
+                    <% if(members && members.length > 0){ %>
+                        <div class="members-section">
+                            <h3 class="members-title">People who've joined</h3>
+                            <ul class="members-list">
+                                <% members.forEach(member => { %>
+                                    <li class="member-item">
+                                        <span class="member-avatar"><%= member.first_name[0] %><%= member.last_name[0] %></span>
+                                        <span><%= member.first_name %> <%= member.last_name %></span>
+                                    </li>
+                                <% }) %>
+                            </ul>
+                        </div>
+                    <% } %>
+
+                    <div class="detail-back">
+                        <a href="/dashboard" class="btn btn-primary">← Back to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>

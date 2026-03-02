@@ -1,0 +1,94 @@
+<div class="auth-page">
+    <div class="auth-hero">
+        <div class="hero-content">
+            <div class="logo-mark">✈</div>
+            <h1 class="site-title">Trip Buddy</h1>
+            <p class="site-tagline">Plan. Explore. Adventure together.</p>
+            <div class="hero-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="auth-forms-panel">
+        <div class="auth-forms-inner">
+
+            <!-- Flash Messages -->
+            <% if(error_messages && error_messages.length > 0){ %>
+                <div class="flash flash-error">
+                    <% error_messages.forEach(msg => { %>
+                        <p><%= msg %></p>
+                    <% }) %>
+                </div>
+            <% } %>
+            <% if(success_messages && success_messages.length > 0){ %>
+                <div class="flash flash-success">
+                    <% success_messages.forEach(msg => { %>
+                        <p><%= msg %></p>
+                    <% }) %>
+                </div>
+            <% } %>
+
+            <div class="forms-grid">
+                <!-- Register Form -->
+                <div class="form-card">
+                    <h2 class="form-title">Register</h2>
+                    <% if(register_errors && register_errors.length > 0){ %>
+                        <div class="inline-errors">
+                            <% register_errors.forEach(err => { %>
+                                <p class="inline-error"><span class="error-icon">!</span> <%= err %></p>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                    <form action="/register" method="POST" class="auth-form">
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input type="text" id="first_name" name="first_name" placeholder="Jane" value="<%= register_data && register_data.first_name ? register_data.first_name : '' %>">
+                        </div>
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input type="text" id="last_name" name="last_name" placeholder="Doe" value="<%= register_data && register_data.last_name ? register_data.last_name : '' %>" >
+                        </div>
+                        <div class="form-group">
+                            <label for="reg_email">Email</label>
+                            <input type="email" id="reg_email" name="email" placeholder="jane@email.com" value="<%= register_data && register_data.email ? register_data.email : '' %>" >
+                        </div>
+                        <div class="form-group">
+                            <label for="reg_password">Password</label>
+                            <input type="password" id="reg_password" name="password" placeholder="Min. 6 characters" >
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm_password">Confirm Password</label>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" >
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                    </form>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-card form-card--accent">
+                    <h2 class="form-title">Login</h2>
+                    <% if(login_errors && login_errors.length > 0){ %>
+                        <div class="inline-errors">
+                            <% login_errors.forEach(err => { %>
+                                <p class="inline-error"><span class="error-icon">!</span> <%= err %></p>
+                            <% }) %>
+                        </div>
+                    <% } %>
+                    <form action="/login" method="POST" class="auth-form">
+                        <div class="form-group">
+                            <label for="login_email">Email</label>
+                            <input type="email" id="login_email" name="email" placeholder="jane@email.com" value="<%= login_data && login_data.email ? login_data.email : '' %>" >
+                        </div>
+                        <div class="form-group">
+                            <label for="login_password">Password</label>
+                            <input type="password" id="login_password" name="password" placeholder="Your password" >
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-full">Sign In</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

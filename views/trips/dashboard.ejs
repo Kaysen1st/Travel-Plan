@@ -1,0 +1,146 @@
+<div class="app-page">
+    <!-- Top Nav -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="header-brand">
+                <span class="logo-icon">✈</span>
+                <span class="brand-name">Trip Buddy</span>
+            </div>
+            <div class="header-actions">
+                <span class="welcome-text">Hello <strong><%= session.first_name %>!</strong></span>
+                <a href="/trips/new" class="btn btn-primary btn-sm">+ New Trip</a>
+                <a href="/logout" class="btn btn-ghost btn-sm">Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Flash Messages -->
+        <% if(error_messages && error_messages.length > 0){ %>
+            <div class="flash flash-error container">
+                <% error_messages.forEach(msg => { %><p><%= msg %></p><% }) %>
+            </div>
+        <% } %>
+        <% if(success_messages && success_messages.length > 0){ %>
+            <div class="flash flash-success container">
+                <% success_messages.forEach(msg => { %><p><%= msg %></p><% }) %>
+            </div>
+        <% } %>
+
+        <div class="container">
+            <!-- My Trips Section -->
+            <section class="trips-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Trips</h2>
+                    <span class="badge"><%= my_trips.length + joined_trips.length %></span>
+                </div>
+
+                <% const all_my_trips = [...my_trips.map(t => ({...t, is_creator: true})), ...joined_trips.map(t => ({...t, is_creator: false}))]; %>
+
+                <% if(all_my_trips.length === 0){ %>
+                    <div class="empty-state">
+                        <p>No trips yet. <a href="/trips/new">Create your first adventure!</a></p>
+                    </div>
+                <% } else { %>
+                    <div class="table-wrapper">
+                        <table class="trips-table">
+                            <thead>
+                                <tr>
+                                    <th>Destination</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Plan</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% all_my_trips.forEach(trip => { %>
+                                <tr>
+                                    <td><a href="/trips/<%= trip.id %>" class="link-destination"><%= trip.destination %></a></td>
+                                    <td><%= new Date(trip.start_date).toLocaleDateString() %></td>
+                                    <td><%= new Date(trip.end_date).toLocaleDateString() %></td>
+                                    <td><%= trip.plan %></td>
+                                    <td class="actions-cell">
+                                        <% if(trip.is_creator){ %>
+                                            <a href="/trips/edit/<%= trip.id %>" class="link-action link-edit">Edit</a>
+                                            <form action="/trips/<%= trip.id %>?_method=DELETE" method="POST" class="inline-form"
+                                                  data-confirm-title="Remove this trip?"
+                                                  data-confirm-message="This will permanently delete your trip for everyone."
+                                                  data-confirm-confirm-text="Yes, remove trip">
+                                                <button type="submit" class="link-action link-remove">Remove</button>
+                                            </form>
+                                        <% } else { %>
+                                            <form action="/trips/<%= trip.id %>/cancel?_method=DELETE" method="POST" class="inline-form"
+                                                  data-confirm-title="Cancel participation?"
+                                                  data-confirm-message="You will be removed from this trip's participants."
+                                                  data-confirm-confirm-text="Yes, cancel participation">
+                                                <button type="submit" class="link-action link-cancel">Cancel</button>
+                                            </form>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </section>
+
+            <!-- Other People's Trips Section -->
+            <section class="trips-section trips-section--other">
+                <div class="section-header">
+                    <h2 class="section-title">Other People's Trips</h2>
+                    <span class="badge badge--secondary"><%= other_trips.length %></span>
+                </div>
+
+                <% if(other_trips.length === 0){ %>
+                    <div class="empty-state">
+                        <p>No other trips available to join right now.</p>
+                    </div>
+                <% } else { %>
+                    <div class="table-wrapper">
+                        <table class="trips-table">
+                            <thead>
+                                <tr>
+                                    <th>Destination</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Plan</th>
+                                    <th>Want to join?</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% other_trips.forEach(trip => { %>
+                                <tr>
+                                    <td><a href="/trips/<%= trip.id %>" class="link-destination"><%= trip.destination %></a></td>
+                                    <td><%= new Date(trip.start_date).toLocaleDateString() %></td>
+                                    <td><%= new Date(trip.end_date).toLocaleDateString() %></td>
+                                    <td><%= trip.plan %></td>
+                                    <td>
+                                        <form action="/trips/<%= trip.id %>/join" method="POST" class="inline-form">
+                                            <button type="submit" class="link-action link-join">Join</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </section>
+        </div>
+    </main>
+</div>
+
+<div id="confirm_modal" class="confirm-modal" aria-hidden="true">
+    <div class="confirm-modal__backdrop" data-confirm-close></div>
+    <div class="confirm-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="confirm_modal_title" aria-describedby="confirm_modal_message">
+        <p class="confirm-modal__eyebrow">Confirm Action</p>
+        <h3 id="confirm_modal_title" class="confirm-modal__title" data-confirm-title-display>Are you sure?</h3>
+        <p id="confirm_modal_message" class="confirm-modal__message" data-confirm-message-display>This action cannot be undone.</p>
+        <div class="confirm-modal__actions">
+            <button type="button" class="btn btn-ghost" data-confirm-cancel>Keep It</button>
+            <button type="button" class="btn confirm-modal__confirm-btn" data-confirm-submit>Continue</button>
+        </div>
+    </div>
+</div>
