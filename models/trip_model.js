@@ -2,7 +2,7 @@ const db = require('../helpers/db');
 
 const IS_ACTIVE   = 0;
 const IS_ARCHIVED = 1;
-
+/* this must be in constant */
 class TripModel {
 
     /**
@@ -41,7 +41,9 @@ class TripModel {
      * @returns {Promise<object[]>} Array of joined trip rows with creator info
      * @author Sam
      */
+    /* use proper function name */
     static getJoinedTripsByUser = async (user_id) => {
+        /* use proper variable naming */
         let get_joined_trips_query = `
             SELECT trips.*, users.first_name AS creator_first_name, users.last_name AS creator_last_name
             FROM trips
@@ -53,6 +55,7 @@ class TripModel {
             AND trip_members.is_archive = ?
             ORDER BY trips.created_at DESC
         `;
+        /* use proper variable naming */
         let [get_joined_trips_rows] = await db.execute(get_joined_trips_query, [user_id, user_id, IS_ACTIVE, IS_ACTIVE]);
 
         return get_joined_trips_rows;
@@ -69,6 +72,7 @@ class TripModel {
      * @returns {Promise<object[]>} Array of available trip rows with creator info
      * @author Sam
      */
+    /* you can optimize this query simple as possible */
     static getAvailableTripsByUser = async (user_id) => {
         let get_available_trips_query = `
             SELECT trips.*, users.first_name AS creator_first_name, users.last_name AS creator_last_name
@@ -81,6 +85,7 @@ class TripModel {
             )
             ORDER BY trips.created_at DESC
         `;
+        /* use proper variable naming */
         let [get_available_trips_rows] = await db.execute(get_available_trips_query, [user_id, IS_ACTIVE, user_id, IS_ACTIVE]);
 
         return get_available_trips_rows;
@@ -98,6 +103,7 @@ class TripModel {
      * @author Sam
      */
     static getDashboardTrips = async (user_id) => {
+        /* no need to await all use api or route in checking the this  */
         const created_trips   = await TripModel.getCreatedTripsByUser(user_id);
         const joined_trips    = await TripModel.getJoinedTripsByUser(user_id);
         const available_trips = await TripModel.getAvailableTripsByUser(user_id);
@@ -124,6 +130,7 @@ class TripModel {
             INNER JOIN users ON trips.user_id = users.id
             WHERE trips.id = ? AND trips.is_archive = ?
         `;
+        /* use proper variable naming */
         let [find_trip_rows] = await db.execute(find_trip_query, [trip_id, IS_ACTIVE]);
 
         return find_trip_rows[0] || null;
@@ -145,6 +152,7 @@ class TripModel {
             INSERT INTO trips (destination, start_date, end_date, plan, user_id, is_archive, created_at, updated_at)
             VALUES (?, ?, ?, ?, ?, ?, NOW(), NOW())
         `;
+        /* use proper variable naming */
         let [create_trip_rows] = await db.execute(create_trip_query, [
             trip_data.destination,
             trip_data.start_date,
@@ -174,6 +182,7 @@ class TripModel {
             SET destination = ?, start_date = ?, end_date = ?, plan = ?, updated_at = NOW()
             WHERE id = ? AND is_archive = ?
         `;
+        /* use proper variable naming */
         let [update_trip_rows] = await db.execute(update_trip_query, [
             trip_data.destination,
             trip_data.start_date,
@@ -203,6 +212,7 @@ class TripModel {
             SET is_archive = ?, updated_at = NOW()
             WHERE id = ?
         `;
+        /* use proper variable naming */
         let [archive_trip_rows] = await db.execute(archive_trip_query, [IS_ARCHIVED, trip_id]);
 
         return archive_trip_rows;
@@ -227,6 +237,7 @@ class TripModel {
             VALUES (?, ?, ?, NOW())
             ON DUPLICATE KEY UPDATE is_archive = ?
         `;
+        /* use proper variable naming */
         let [add_trip_member_rows] = await db.execute(add_trip_member_query, [user_id, trip_id, IS_ACTIVE, IS_ACTIVE]);
 
         return add_trip_member_rows;
@@ -250,6 +261,7 @@ class TripModel {
             SET is_archive = ?
             WHERE user_id = ? AND trip_id = ?
         `;
+        /* use proper variable naming */
         let [archive_trip_member_rows] = await db.execute(archive_trip_member_query, [IS_ARCHIVED, user_id, trip_id]);
 
         return archive_trip_member_rows;
@@ -277,6 +289,7 @@ class TripModel {
             AND users.id != trips.user_id
             AND trip_members.is_archive = ?
         `;
+        /* use proper variable naming */
         let [get_trip_members_rows] = await db.execute(get_trip_members_query, [trip_id, IS_ACTIVE]);
 
         return get_trip_members_rows;

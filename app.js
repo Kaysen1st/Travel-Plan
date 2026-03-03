@@ -4,6 +4,7 @@
  * Configures middleware, view engine, session, flash messages,
  * method override for PUT/DELETE, and starts the HTTP server.
  */
+/* remove the comment */
 require('dotenv').config();
 const express = require('express');
 const session = require('express-session');

@@ -4,3 +4,4 @@ const config = require('../config');
 const pool = mysql.createPool(config.db).promise();
 
 module.exports = pool;
+/* this function already in configs */
