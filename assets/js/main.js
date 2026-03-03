@@ -3,7 +3,7 @@
  * Client-side JavaScript for Trip Buddy.
  * Handles date min/max validation on trip forms.
  */
-
+/* use proper documentation */
 document.addEventListener('DOMContentLoaded', () => {
     // Set minimum date for start_date to today
     const start_date_input = document.getElementById('start_date');
@@ -25,6 +25,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Auto-dismiss flash messages after 5 seconds
     const flash_messages = document.querySelectorAll('.flash');
+    /* use proper variable naming */
     flash_messages.forEach(msg => {
         setTimeout(() => {
             msg.style.transition = 'opacity 0.5s ease';
@@ -84,6 +85,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 const form_to_submit = pending_form;
+                /* use proper function template camelcase */
                 close_modal();
                 form_to_submit.submit();
             });
@@ -103,6 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if(event.key === 'Escape'){
                 event.preventDefault();
+                /* same */
                 close_modal();
             }
         });

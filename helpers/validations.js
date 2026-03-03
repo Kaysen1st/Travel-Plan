@@ -4,8 +4,10 @@
  * @param {object} form_data - { first_name, last_name, email, password, confirm_password,  }
  * @returns {string[]} Array of validation error messages; empty if all fields are valid.
  */
+/* use proper documentation */
 const validateRegistration = (form_data) => {
     const validation_errors = [];
+    /* no need to destruction */
     const { first_name, last_name, email, password, confirm_password } = form_data;
 
     // Support both confirm_password and  field names for flexibility
@@ -13,7 +15,7 @@ const validateRegistration = (form_data) => {
 
     // Only allow letters and spaces in name fields
     const name_format_regex = /^[A-Za-z ]+$/;
-
+    /* you can destruction this and reuse it as one no need to const */
     const normalized_first_name = (first_name || '').trim();
     const normalized_last_name  = (last_name  || '').trim();
     const normalized_email      = (email      || '').trim();
@@ -27,6 +29,7 @@ const validateRegistration = (form_data) => {
     }
 
     // Validate last name
+    /* u can already use this as one if else */
     if(normalized_last_name.length < 1) {
         validation_errors.push('Last name is required');
 
@@ -85,8 +88,10 @@ const validateLogin = (form_data) => {
  * @param {object} form_data - { destination, start_date, end_date, plan }
  * @returns {string[]} Array of validation error messages; empty if all fields are valid.
  */
+/* use proper documentation */
 const validateTrip = (form_data) => {
     const validation_errors = [];
+    /* no need to destruction */
     const { destination, start_date, end_date, plan } = form_data;
 
     // Destination must have at least 3 characters

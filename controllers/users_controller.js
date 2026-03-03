@@ -15,6 +15,7 @@ class UsersController {
      * @returns {string} A safe, human-readable error message
      * @author Sam
      */
+    /* this already catch in configs */
     static getAuthErrorMessage = (error) => {
         /* Surface database connectivity errors by checking if DB config is reachable */
         if(error && (error.code === 'ECONNREFUSED' || error.code === 'PROTOCOL_CONNECTION_LOST')){
@@ -34,6 +35,7 @@ class UsersController {
      * @returns {object} Merged render data object
      * @author Sam
      */
+    /* use proper function name */
     static getRootViewData = (overrides = {}) => {
         return {
             title:           'Trip Buddy',
@@ -56,6 +58,7 @@ class UsersController {
      * @returns {void}
      * @author Sam
      */
+    /* use proper function name */
     static showRootPage = (req, res) => {
         /* Skip the auth page if the user is already logged in */
         if(req.session.user_id){
@@ -103,6 +106,7 @@ class UsersController {
             const password_hash = await bcrypt.hash(req.body.password, 10);
 
             /* Persist the new user record to the database */
+            /* use proper variable naming */
             const insert_result = await UserModel.createUser({
                 first_name:    req.body.first_name,
                 last_name:     req.body.last_name,
@@ -111,6 +115,7 @@ class UsersController {
             });
 
             /* Store the new user's session credentials */
+            /* use snake case for variable names */
             req.session.user_id    = insert_result.insertId;
             req.session.first_name = req.body.first_name;
 
@@ -119,7 +124,7 @@ class UsersController {
                 req.flash('success', 'Welcome to Trip Buddy!');
                 res.redirect('/dashboard');
             });
-
+            /* use proper code blocks */
         }catch(error){
             console.error('register_error:', error.code || error.message);
 
@@ -184,7 +189,7 @@ class UsersController {
                 req.flash('success', `Welcome back, ${matched_user.first_name}!`);
                 res.redirect('/dashboard');
             });
-
+            /* use proper code blocks */
         }catch(error){
             console.error('login_error:', error.code || error.message);
 

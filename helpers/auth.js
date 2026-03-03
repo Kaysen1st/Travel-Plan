@@ -1,4 +1,5 @@
 const requireLogin = (req, res, next) => {
+    /* this is a middleware function */
     // Allow the request through if the user has an active session
     if (req.session.user_id) {
         return next();

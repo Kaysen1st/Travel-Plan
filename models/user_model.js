@@ -14,10 +14,11 @@ class UserModel {
      * @returns {Promise<object|null>} The matched user row or null if not found
      * @author Sam
      */
+    /* use proper varible naming */
     static findUser = async (field, value) => {
         /* Build a reusable parameterized query that works for any user field lookup */
         let [find_user_rows] = await db.execute(`SELECT * FROM users WHERE ${field} = ?`, [value]);
-
+        /* use proper variable naming */
         return find_user_rows[0] || null;
     };
 
@@ -37,6 +38,7 @@ class UserModel {
             INSERT INTO users (first_name, last_name, email, password_hash, created_at, updated_at)
             VALUES (?, ?, ?, ?, NOW(), NOW())
         `;
+        /* use proper variable naming */
         let [create_user_rows] = await db.execute(create_user_query, [
             user_data.first_name,
             user_data.last_name,

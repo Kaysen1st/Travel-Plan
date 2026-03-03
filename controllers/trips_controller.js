@@ -18,6 +18,7 @@ class TripsController {
      */
     static showDashboard = async (req, res) => {
         try{
+            /* no need to use as const */
             const user_id = req.session.user_id;
 
             /* Fetch all trip categories for the dashboard in one call */
@@ -29,7 +30,7 @@ class TripsController {
                 joined_trips,
                 other_trips:  available_trips,
             });
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to load dashboard. Please try again.');
             res.redirect('/');
@@ -88,7 +89,7 @@ class TripsController {
 
             req.flash('success', 'Trip created successfully!');
             res.redirect('/dashboard');
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to create trip. Please try again.');
             res.redirect('/trips/new');
@@ -127,7 +128,7 @@ class TripsController {
                 trip:    trip_details,
                 members: trip_members,
             });
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to load trip details. Please try again.');
             res.redirect('/dashboard');
@@ -156,13 +157,14 @@ class TripsController {
             }
 
             /* Enforce ownership: session user_id must match the trip creator */
+            /* this already check in the route so here is handling only if the user is the creator or not */
             if(trip_details.user_id !== req.session.user_id){
                 req.flash('error', 'You are not authorized to edit this trip.');
                 return res.redirect('/dashboard');
             }
 
             res.render('trips/edit', { title: 'Edit Trip', trip: trip_details });
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to load edit page. Please try again.');
             res.redirect('/dashboard');
@@ -199,6 +201,7 @@ class TripsController {
             const trip_details = await TripModel.findTripById(trip_id);
 
             /* Guard: session user_id must match the trip creator */
+            /* this already check in the route so here is handling only if the user is the creator or not */
             if(!trip_details || trip_details.user_id !== req.session.user_id){
                 req.flash('error', 'You are not authorized to edit this trip.');
                 return res.redirect('/dashboard');
@@ -215,7 +218,7 @@ class TripsController {
 
             req.flash('success', 'Trip updated successfully!');
             res.redirect('/dashboard');
-
+            /* use proper code block */
         }catch(error){
             req.flash('error', 'Unable to update trip. Please try again.');
             res.redirect(`/trips/edit/${trip_id}`);
@@ -239,6 +242,7 @@ class TripsController {
             const trip_details = await TripModel.findTripById(req.params.id);
 
             /* Guard: session user_id must match the trip creator */
+            /* this already check in the route so here is handling only if the user is the creator or not */
             if(!trip_details || trip_details.user_id !== req.session.user_id){
                 req.flash('error', 'You are not authorized to delete this trip.');
                 return res.redirect('/dashboard');
@@ -248,7 +252,7 @@ class TripsController {
             await TripModel.archiveTrip(req.params.id);
             req.flash('success', 'Trip removed successfully.');
             res.redirect('/dashboard');
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to delete trip. Please try again.');
             res.redirect('/dashboard');
@@ -267,11 +271,13 @@ class TripsController {
      * @returns {void}
      * @author Sam
      */
+    /* use proper function naming */
     static joinUserToTrip = async (req, res) => {
         try{
             const trip_details = await TripModel.findTripById(req.params.id);
 
             /* Guard: session user_id must not match the trip creator */
+            /* this already check in the route so here is handling only if the user is the creator or not */
             if(!trip_details || trip_details.user_id === req.session.user_id){
                 req.flash('error', 'You cannot join your own trip.');
                 return res.redirect('/dashboard');
@@ -281,7 +287,7 @@ class TripsController {
             await TripModel.addTripMember(req.session.user_id, req.params.id);
             req.flash('success', `You've joined the trip to ${trip_details.destination}!`);
             res.redirect('/dashboard');
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to join trip. Please try again.');
             res.redirect('/dashboard');
@@ -306,7 +312,7 @@ class TripsController {
             await TripModel.archiveTripMember(req.session.user_id, req.params.id);
             req.flash('success', 'You have cancelled your participation in this trip.');
             res.redirect('/dashboard');
-
+            /* use proper code blocks */
         }catch(error){
             req.flash('error', 'Unable to cancel trip participation. Please try again.');
             res.redirect('/dashboard');
